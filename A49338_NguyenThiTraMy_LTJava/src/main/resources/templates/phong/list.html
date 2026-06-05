@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Danh mục phòng — Marriott Danang</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="flash ok" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <h1>Danh mục phòng</h1>
+        <p class="page-hint" sec:authorize="!isAuthenticated()">
+            Bạn có thể xem phòng và giá. Để đặt phòng, vui lòng
+            <a th:href="@{/login}">đăng nhập</a>.
+        </p>
+
+        <form method="get" th:action="@{/phong}" class="form-grid room-search" style="margin-bottom:1.5rem;">
+            <div>
+                <label for="tuKhoa">Tìm phòng</label>
+                <input id="tuKhoa" type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Số phòng, loại, mô tả..."/>
+            </div>
+            <div style="align-self:end;">
+                <button type="submit" class="btn primary">Tìm</button>
+            </div>
+        </form>
+
+        <div class="room-grid" th:if="${!danhSachPhong.isEmpty()}">
+            <article class="room-card" th:each="p : ${danhSachPhong}">
+                <div class="room-card-img">
+                    <img th:if="${p.duongDanAnh != null}"
+                         th:src="${p.duongDanAnh}"
+                         th:alt="'Phòng ' + ${p.soPhong}"
+                         loading="lazy"/>
+                    <div class="room-card-badge" th:text="${p.loaiPhong}">Standard</div>
+                </div>
+                <div class="room-card-body">
+                    <h2 th:text="'Phòng ' + ${p.soPhong}">101</h2>
+                    <p class="room-price">
+                        <span th:text="${#numbers.formatDecimal(p.giaMoiDem, 0, 'COMMA', 0, 'POINT')}">0</span> đ / đêm
+                    </p>
+                    <p class="room-desc" th:text="${p.moTa}">Mô tả phòng</p>
+                    <div class="room-card-actions">
+                        <a class="btn primary"
+                           th:href="@{/dat-phong/new(maPhong=${p.ma})}">Đặt phòng</a>
+                        <a class="btn" th:href="@{/phong/{ma}/edit(ma=${p.ma})}" sec:authorize="hasRole('ADMIN')">Sửa</a>
+                        <form th:action="@{/phong/{ma}/delete(ma=${p.ma})}" method="post"
+                              sec:authorize="hasRole('ADMIN')" style="display:inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn danger"
+                                    onclick="return confirm('Xóa phòng này?');">Xóa</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <p th:if="${danhSachPhong.isEmpty()}" style="color: var(--muted);">Chưa có phòng nào.</p>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

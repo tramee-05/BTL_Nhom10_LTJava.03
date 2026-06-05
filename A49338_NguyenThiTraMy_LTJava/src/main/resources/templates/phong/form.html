@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${cheDo == 'sua'} ? 'Sửa phòng' : 'Thêm phòng'">Phòng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card">
+        <h1 th:text="${cheDo == 'sua'} ? 'Sửa phòng' : 'Thêm phòng mới'">Phòng</h1>
+        <form th:object="${bieuMau}"
+              th:action="${cheDo == 'sua'} ? @{/phong/{ma}(ma=${maPhong})} : @{/phong}"
+              method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="form-grid">
+                <div>
+                    <label for="soPhong">Số phòng</label>
+                    <input id="soPhong" type="text" th:field="*{soPhong}" maxlength="20"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('soPhong')}" th:errors="*{soPhong}"></div>
+                </div>
+                <div>
+                    <label for="loaiPhong">Loại phòng</label>
+                    <input id="loaiPhong" type="text" th:field="*{loaiPhong}" placeholder="Standard, Deluxe..."/>
+                    <div class="field-error" th:if="${#fields.hasErrors('loaiPhong')}" th:errors="*{loaiPhong}"></div>
+                </div>
+                <div>
+                    <label for="giaMoiDem">Giá mỗi đêm (VNĐ)</label>
+                    <input id="giaMoiDem" type="number" step="1000" min="0" th:field="*{giaMoiDem}"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('giaMoiDem')}" th:errors="*{giaMoiDem}"></div>
+                </div>
+                <div>
+                    <label for="moTa">Mô tả</label>
+                    <textarea id="moTa" th:field="*{moTa}"></textarea>
+                </div>
+                <div>
+                    <label for="duongDanAnh">Ảnh phòng (đường dẫn)</label>
+                    <input id="duongDanAnh" type="text" th:field="*{duongDanAnh}"
+                           placeholder="/img/img5.jpg"/>
+                    <p style="color: var(--muted); font-size: 0.85rem; margin: 0.35rem 0 0;">
+                        Gợi ý: /img/img5.jpg … /img/img8.jpg cho các hạng phòng.
+                    </p>
+                </div>
+                <div>
+                    <button type="submit" class="btn primary">Lưu</button>
+                    <a class="btn" th:href="@{/phong}" style="margin-left:0.5rem;">Huỷ</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

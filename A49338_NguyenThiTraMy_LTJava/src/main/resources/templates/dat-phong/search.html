@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Tìm kiếm nâng cao</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card">
+        <h1>Tìm kiếm đơn đặt (nâng cao)</h1>
+        <p style="color: var(--muted);">Lọc theo khoảng ngày nhận phòng và từ khóa (tên khách, số phòng, loại phòng).</p>
+        <form method="get" th:action="@{/dat-phong/tim-kiem/ket-qua}" class="form-grid">
+            <div>
+                <label for="tu">Từ ngày</label>
+                <input id="tu" type="date" name="tu" required th:value="${tu}"/>
+            </div>
+            <div>
+                <label for="den">Đến ngày</label>
+                <input id="den" type="date" name="den" required th:value="${den}"/>
+            </div>
+            <div>
+                <label for="tuKhoa">Từ khóa (tuỳ chọn)</label>
+                <input id="tuKhoa" type="text" name="tuKhoa" th:value="${tuKhoa}" placeholder="Tên khách, 101, Deluxe..."/>
+            </div>
+            <div>
+                <button type="submit" class="btn primary">Tìm</button>
+            </div>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

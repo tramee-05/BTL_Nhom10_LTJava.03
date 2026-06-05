@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${cheDo == 'sua'} ? 'Sửa đặt phòng' : 'Đặt phòng mới'">Đặt phòng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card">
+        <h1 th:text="${cheDo == 'sua'} ? 'Sửa đơn đặt' : 'Đặt phòng mới'">Đặt phòng</h1>
+        <form th:object="${bieuMau}"
+              th:action="${cheDo == 'sua'} ? @{/dat-phong/{ma}(ma=${maDatPhong})} : @{/dat-phong}"
+              method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="form-grid">
+                <div>
+                    <label for="maPhong">Chọn phòng</label>
+                    <select id="maPhong" th:field="*{maPhong}" required>
+                        <option value="">-- Chọn phòng --</option>
+                        <option th:each="p : ${danhSachPhong}"
+                                th:value="${p.ma}"
+                                th:text="${p.soPhong + ' — ' + p.loaiPhong + ' (' + #numbers.formatDecimal(p.giaMoiDem, 0, 'COMMA', 0, 'POINT') + ' đ/đêm)'}">
+                        </option>
+                    </select>
+                    <div class="field-error" th:if="${#fields.hasErrors('maPhong')}" th:errors="*{maPhong}"></div>
+                </div>
+                <div>
+                    <label for="ngayNhan">Ngày nhận phòng</label>
+                    <input id="ngayNhan" type="date" th:field="*{ngayNhan}"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('ngayNhan')}" th:errors="*{ngayNhan}"></div>
+                </div>
+                <div>
+                    <label for="ngayTra">Ngày trả phòng</label>
+                    <input id="ngayTra" type="date" th:field="*{ngayTra}"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('ngayTra')}" th:errors="*{ngayTra}"></div>
+                </div>
+                <div>
+                    <label for="tenKhach">Tên khách lưu trú</label>
+                    <input id="tenKhach" type="text" th:field="*{tenKhach}" maxlength="120"/>
+                    <div class="field-error" th:if="${#fields.hasErrors('tenKhach')}" th:errors="*{tenKhach}"></div>
+                </div>
+                <div>
+                    <label for="soDienThoai">Số điện thoại</label>
+                    <input id="soDienThoai" type="text" th:field="*{soDienThoai}" maxlength="20"/>
+                </div>
+                <div>
+                    <label for="ghiChu">Ghi chú</label>
+                    <textarea id="ghiChu" th:field="*{ghiChu}"></textarea>
+                </div>
+                <div>
+                    <button type="submit" class="btn primary" th:text="${cheDo == 'sua'} ? 'Cập nhật' : 'Đặt phòng'">Lưu</button>
+                    <a class="btn" th:href="@{/dat-phong}" style="margin-left:0.5rem;">Huỷ</a>
+                </div>
+            </div>
+        </form>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top:1rem;">
+            Hệ thống báo lỗi nếu phòng đã được đặt trong khoảng ngày đã chọn.
+        </p>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

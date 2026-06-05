@@ -1,0 +1,379 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
+
+:root {
+    --bg: #f7f3ed;
+    --panel: #fffefb;
+    --text: #3d3229;
+    --muted: #7a6b5c;
+    --brown: #6b4e3d;
+    --brown-dark: #5c4033;
+    --brown-light: #8b6914;
+    --accent: #6b4e3d;
+    --danger: #b33a3a;
+    --ok: #2d6a4f;
+    --border: #e5ddd0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    color: var(--brown);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--brown-dark);
+    text-decoration: underline;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: #fffefb;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 8px rgba(92, 64, 51, 0.06);
+}
+
+.brand a {
+    font-family: "Great Vibes", cursive;
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: var(--brown-dark);
+    text-decoration: none;
+}
+
+.brand a:hover {
+    color: var(--brown);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--muted);
+}
+
+nav a:hover {
+    color: var(--brown-dark);
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.badge {
+    background: #ebe3d8;
+    color: var(--brown-dark);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.inline {
+    display: inline;
+}
+
+button.link {
+    background: none;
+    border: none;
+    color: var(--brown);
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+}
+
+button.link:hover {
+    color: var(--brown-dark);
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+}
+
+.flash.ok {
+    background: #edf7f1;
+    border-color: #b8dcc8;
+    color: var(--ok);
+}
+
+.flash.err {
+    background: #fdf0f0;
+    border-color: #e8c4c4;
+    color: var(--danger);
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 4px 20px rgba(92, 64, 51, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: var(--brown-dark);
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    color: var(--brown);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid #c4a882;
+    background: #fffefb;
+    color: var(--brown-dark);
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #f5ebe0;
+    color: var(--brown-dark);
+    text-decoration: none;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, #7d5a44, #6b4e3d);
+    border-color: #5c4033;
+    color: #fffefb;
+}
+
+.btn.primary:hover {
+    background: linear-gradient(135deg, #6b4e3d, #5c4033);
+    color: #fffefb;
+}
+
+.btn.danger {
+    background: #fdf5f5;
+    border-color: #d4a0a0;
+    color: var(--danger);
+}
+
+.btn.danger:hover {
+    background: #fce8e8;
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--brown);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fffefb;
+    color: var(--text);
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #c4a882;
+    box-shadow: 0 0 0 3px rgba(107, 78, 61, 0.12);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.field-error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.login-wrap {
+    max-width: 420px;
+    margin: 4rem auto;
+}
+
+.login-wrap .card h1 {
+    margin-bottom: 1rem;
+}
+
+.login-hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 1rem;
+}
+
+.login-hint code {
+    background: #ebe3d8;
+    color: var(--brown-dark);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+}
+
+.page-hint {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 1rem;
+}
+
+.room-search {
+    max-width: 520px;
+}
+
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.room-card {
+    background: #fffefb;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(92, 64, 51, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.room-card-img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #ebe3d8;
+}
+
+.room-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.room-card-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(92, 64, 51, 0.85);
+    color: #fffefb;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.room-card-body {
+    padding: 1rem 1.1rem 1.15rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.room-card-body h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.2rem;
+    color: var(--brown-dark);
+}
+
+.room-price {
+    font-weight: 600;
+    color: var(--brown);
+    margin: 0 0 0.5rem;
+}
+
+.room-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 1rem;
+    flex: 1;
+}
+
+.room-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

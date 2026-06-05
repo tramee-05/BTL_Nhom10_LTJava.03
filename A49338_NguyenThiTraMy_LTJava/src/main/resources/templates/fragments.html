@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<header class="topbar" th:fragment="header">
+    <div class="brand"><a th:href="@{/}">Marriott Danang</a></div>
+    <nav>
+        <a th:href="@{/}">Trang chủ</a>
+        <a th:href="@{/phong}">Danh mục phòng</a>
+        <a th:href="@{/dat-phong/new}">Đặt phòng</a>
+        <a th:href="@{/dat-phong}" sec:authorize="isAuthenticated()">Đơn đặt</a>
+        <a th:href="@{/dat-phong/ngay}" sec:authorize="isAuthenticated()">Theo ngày</a>
+        <a th:href="@{/dat-phong/tim-kiem}" sec:authorize="isAuthenticated()">Tìm nâng cao</a>
+        <a th:href="@{/phong/new}" sec:authorize="hasRole('ADMIN')">+ Phòng</a>
+    </nav>
+    <div class="user" sec:authorize="isAuthenticated()">
+        <span sec:authentication="name"></span>
+        <span class="badge" sec:authorize="hasRole('ADMIN')">ADMIN</span>
+        <form th:action="@{/logout}" method="post" class="inline">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="link">Đăng xuất</button>
+        </form>
+    </div>
+    <div class="user" sec:authorize="!isAuthenticated()">
+        <a class="btn primary" th:href="@{/login}">Đăng nhập</a>
+    </div>
+</header>
+<footer class="footer" th:fragment="footer"></footer>
+</body>
+</html>

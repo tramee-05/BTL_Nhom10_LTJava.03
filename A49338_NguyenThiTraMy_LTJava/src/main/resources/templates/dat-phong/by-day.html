@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Đặt phòng theo ngày</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="card">
+        <h1>Đơn đặt trong ngày</h1>
+        <form method="get" th:action="@{/dat-phong/ngay}" class="form-grid" style="margin-bottom:1rem;">
+            <div>
+                <label for="ngay">Chọn ngày</label>
+                <input id="ngay" type="date" name="ngay" th:value="${ngayChon}"/>
+            </div>
+            <div style="align-self:end;">
+                <button type="submit" class="btn primary">Xem</button>
+            </div>
+        </form>
+        <p style="color: var(--muted);" th:text="'Ngày ' + ${#temporals.format(ngayChon, 'dd/MM/yyyy')}"></p>
+        <div class="table-wrap" th:if="${!danhSachDatPhong.isEmpty()}">
+            <table>
+                <thead>
+                <tr>
+                    <th th:if="${laQuanTri}">Người đặt</th>
+                    <th>Phòng</th>
+                    <th>Tên khách</th>
+                    <th>Nhận → Trả</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${danhSachDatPhong}">
+                    <td th:if="${laQuanTri}" th:text="${d.nguoiDat.tenDangNhap}">—</td>
+                    <td th:text="|${d.phong.soPhong} (${d.phong.loaiPhong})|">—</td>
+                    <td th:text="${d.tenKhach}">—</td>
+                    <td th:text="|${#temporals.format(d.ngayNhan, 'dd/MM')} → ${#temporals.format(d.ngayTra, 'dd/MM/yyyy')}|">—</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${danhSachDatPhong.isEmpty()}" style="color: var(--muted);">Không có đơn trong ngày này.</p>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>

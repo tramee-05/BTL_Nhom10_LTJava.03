@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Đơn đặt phòng</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div th:replace="~{fragments :: header}"></div>
+<main class="container">
+    <div class="flash ok" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+    <div class="card">
+        <h1>Đơn đặt phòng</h1>
+        <p sec:authorize="hasRole('ADMIN')" style="color: var(--muted); font-size: 0.95rem;">
+            Quyền ADMIN: xem mọi đơn đặt trong hệ thống.
+        </p>
+        <div class="table-wrap" th:if="${!danhSachDatPhong.isEmpty()}">
+            <table>
+                <thead>
+                <tr>
+                    <th th:if="${laQuanTri}">Người đặt</th>
+                    <th>Phòng</th>
+                    <th>Loại</th>
+                    <th>Nhận</th>
+                    <th>Trả</th>
+                    <th>Tên khách</th>
+                    <th>SĐT</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${danhSachDatPhong}">
+                    <td th:if="${laQuanTri}" th:text="${d.nguoiDat.tenDangNhap}">user</td>
+                    <td th:text="${d.phong.soPhong}">101</td>
+                    <td th:text="${d.phong.loaiPhong}">Std</td>
+                    <td th:text="${#temporals.format(d.ngayNhan, 'dd/MM/yyyy')}">—</td>
+                    <td th:text="${#temporals.format(d.ngayTra, 'dd/MM/yyyy')}">—</td>
+                    <td th:text="${d.tenKhach}">—</td>
+                    <td th:text="${d.soDienThoai}">—</td>
+                    <td class="actions">
+                        <a class="btn" th:href="@{/dat-phong/{ma}/edit(ma=${d.ma})}">Sửa</a>
+                        <form th:action="@{/dat-phong/{ma}/delete(ma=${d.ma})}" method="post" style="display:inline">
+                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                            <button type="submit" class="btn danger" onclick="return confirm('Hủy đơn đặt này?');">Hủy</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p th:if="${danhSachDatPhong.isEmpty()}" style="color: var(--muted);">Chưa có đơn đặt phòng.</p>
+    </div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+</body>
+</html>
